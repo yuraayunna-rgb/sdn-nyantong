@@ -206,8 +206,9 @@ fetch('galeri.json').then(r=>r.json()).then(d=>{
   return `<div class="galeri-item" ${src?`onclick="zoom('${src}','${g.judul}')"`:""}>${src?`<img src="${src}" alt="${g.judul}" onerror="this.outerHTML='<div class=\\'galeri-kosong\\'>${ikon[i%ikon.length]}</div>'">`:`<div class="galeri-kosong">${ikon[i%ikon.length]}</div>`}<p>${g.judul}</p></div>`;
  }).join('');
 });
-const prestasi=[["🥇","Juara 1 Lomba Cerdas Cermat","Tingkat Kecamatan Tawang - Tahun 2026"],["🥈","Juara 2 Lomba Tahfidz Quran","Tingkat Kota Tasikmalaya - Tahun 2026"],["🥉","Juara 3 Lomba Futsal Antar SD","Tingkat Kecamatan Tawang - Tahun 2026"],["🏅","Sekolah Adiwiyata","Penghargaan Sekolah Peduli Lingkungan"]];
-document.getElementById('prestasiList').innerHTML=prestasi.map(p=>`<div class="prestasi-item"><div class="medal">${p[0]}</div><div><b>${p[1]}</b><br><span style="font-size:13px">${p[2]}</span></div></div>`).join('');
+fetch('prestasi.json').then(r=>r.json()).then(d=>{
+ document.getElementById('prestasiList').innerHTML=(d.prestasi||[]).map(p=>`<div class="prestasi-item"><div class="medal">${p.ikon||'🏆'}</div><div><b>${p.judul||''}</b><br><span style="font-size:13px">${p.keterangan||''}</span></div></div>`).join('');
+});
 fetch('berita.json').then(r=>r.json()).then(d=>{const berita=(d.berita||[]).slice().sort((a,b)=>new Date(b.tanggal||b.date)-new Date(a.tanggal||a.date));document.getElementById('beritaList').innerHTML=berita.length?berita.map(b=>`<div class="berita-item"><small>📅 ${new Date(b.tanggal||b.date).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})}</small><b>${b.judul||b.title||''}</b>${(b.gambar||b.image)?`<img src="${(b.gambar||b.image).replace(/^\//,'')}" style="width:100%;border-radius:12px;margin:8px 0">`:''}<p>${(b.isi||b.body||'').replace(/\n/g,'<br>')}</p></div>`).join(''):'<div class="kosong"><span class="ikon">📰</span>Belum ada berita.</div>';}).catch(()=>{document.getElementById('beritaList').innerHTML='<div class="kosong"><span class="ikon">📰</span>Belum ada berita.</div>';});
 </script>
 <script>
