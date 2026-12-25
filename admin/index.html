@@ -42,6 +42,20 @@ fields: [
 ]
 }]
 }]
+},{
+name: "profil", label: "Profil",
+files: [{
+name: "isi", label: "Profil Sekolah", file: "profil.json",
+fields: [
+{ label: "Nama Sekolah", name: "nama", widget: "string" },
+{ label: "Alamat", name: "alamat", widget: "text" },
+{ label: "Email", name: "email", widget: "string" },
+{ label: "Visi", name: "visi", widget: "text" },
+{ label: "Misi", name: "misi", widget: "list", fields: [
+{ label: "Isi Misi", name: "teks", widget: "string" }
+]}
+]
+}]
 }]
 }});
 </script>
