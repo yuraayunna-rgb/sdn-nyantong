@@ -69,6 +69,18 @@ fields: [
 ]
 }]
 }]
+},{
+name: "galeri", label: "Galeri",
+files: [{
+name: "daftar", label: "Daftar Galeri", file: "galeri.json",
+fields: [{
+label: "Galeri", name: "galeri", widget: "list",
+fields: [
+{ label: "Judul", name: "judul", widget: "string" },
+{ label: "Foto", name: "foto", widget: "image", required: false }
+]
+}]
+}]
 }]
 }});
 </script>
