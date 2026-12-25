@@ -199,11 +199,13 @@ function kartuGuru(g,i,kelas){
  return `<div class="guru-card ${kelas}" style="animation-delay:${.15+Math.min(i,9)*.12}s" onclick="zoom('${src}','${g.nama} - ${g.jabatan}')">${src?`<img src="${src}" alt="${g.nama}" onerror="this.outerHTML='<div class=\\'avatar\\'>${inisial}</div>'">`:`<div class="avatar">${inisial}</div>`}<div class="info"><b>${g.nama||''}</b><span>${g.jabatan||''}</span></div></div>`;
 }
 fetch('guru.json').then(r=>r.json()).then(d=>{const guru=d.guru||[];document.querySelector('#guru .sub').textContent=`Total ${guru.length} Guru & Karyawan - Tap foto untuk zoom`;if(guru.length){document.getElementById('kepsek').innerHTML=kartuGuru(guru[0],0,'kepsek');document.getElementById('guruGrid').innerHTML=guru.slice(1).map((g,i)=>kartuGuru(g,i+1,'')).join('');}});
-const galeri=[["Upacara Bendera","🇮🇩"],["Kegiatan Pramuka","🏕️"],["Lomba 17 Agustus","🏆"],["Pentas Seni","🎭"],["Belajar di Kelas","📚"],["Olahraga Bersama","⚽"]];
-document.getElementById('galeriGrid').innerHTML=galeri.map((g,i)=>{
- const src=`galeri-${i+1}.jpg.JPG?v=2`;
- return `<div class="galeri-item" onclick="zoom('${src}','${g[0]}')"><img src="${src}" alt="${g[0]}" onerror="this.outerHTML='<div class=\\'galeri-kosong\\'>${g[1]}</div>'"><p>${g[0]}</p></div>`;
-}).join('');
+fetch('galeri.json').then(r=>r.json()).then(d=>{
+ const ikon=['🚩','🏕️','🏆','🎭','📚','⚽','📸','🌳'];
+ document.getElementById('galeriGrid').innerHTML=(d.galeri||[]).map((g,i)=>{
+  const src=(g.foto||'').replace(/^\//,'');
+  return `<div class="galeri-item" ${src?`onclick="zoom('${src}','${g.judul}')"`:""}>${src?`<img src="${src}" alt="${g.judul}" onerror="this.outerHTML='<div class=\\'galeri-kosong\\'>${ikon[i%ikon.length]}</div>'">`:`<div class="galeri-kosong">${ikon[i%ikon.length]}</div>`}<p>${g.judul}</p></div>`;
+ }).join('');
+});
 const prestasi=[["🥇","Juara 1 Lomba Cerdas Cermat","Tingkat Kecamatan Tawang - Tahun 2026"],["🥈","Juara 2 Lomba Tahfidz Quran","Tingkat Kota Tasikmalaya - Tahun 2026"],["🥉","Juara 3 Lomba Futsal Antar SD","Tingkat Kecamatan Tawang - Tahun 2026"],["🏅","Sekolah Adiwiyata","Penghargaan Sekolah Peduli Lingkungan"]];
 document.getElementById('prestasiList').innerHTML=prestasi.map(p=>`<div class="prestasi-item"><div class="medal">${p[0]}</div><div><b>${p[1]}</b><br><span style="font-size:13px">${p[2]}</span></div></div>`).join('');
 fetch('berita.json').then(r=>r.json()).then(d=>{const berita=(d.berita||[]).slice().sort((a,b)=>new Date(b.tanggal||b.date)-new Date(a.tanggal||a.date));document.getElementById('beritaList').innerHTML=berita.length?berita.map(b=>`<div class="berita-item"><small>📅 ${new Date(b.tanggal||b.date).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})}</small><b>${b.judul||b.title||''}</b>${(b.gambar||b.image)?`<img src="${(b.gambar||b.image).replace(/^\//,'')}" style="width:100%;border-radius:12px;margin:8px 0">`:''}<p>${(b.isi||b.body||'').replace(/\n/g,'<br>')}</p></div>`).join(''):'<div class="kosong"><span class="ikon">📰</span>Belum ada berita.</div>';}).catch(()=>{document.getElementById('beritaList').innerHTML='<div class="kosong"><span class="ikon">📰</span>Belum ada berita.</div>';});
@@ -214,21 +216,6 @@ window.addEventListener('load', function() {
     var tombol = [...document.querySelectorAll('button, a')].find(e => e.textContent.trim() === 'SPMB');
     if (tombol) tombol.click();
   }
-});
-<script>
-fetch('galeri.json').then(r=>r.json()).then(d=>{
-  const judulAwal=[...document.querySelectorAll('p,span,div')]
-    .filter(e=>e.textContent.trim()==='Upacara Bendera').pop();
-  if(!judulAwal) return;
-  const grid=judulAwal.parentElement.parentElement;
-  const ikon=['🇮🇩','⛺','🎉','🎭','📚','⚽','📸','🌳'];
-  grid.innerHTML=d.galeri.map((g,i)=>`
-    <div style="background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.08);text-align:center">
-      ${g.foto
-        ? `<img src="${g.foto}" alt="${g.judul}" style="width:100%;height:180px;object-fit:cover;display:block">`
-        : `<div style="height:180px;display:flex;align-items:center;justify-content:center;font-size:64px;background:#eef6ee">${ikon[i%ikon.length]}</div>`}
-      <p style="margin:0;padding:14px;font-weight:600">${g.judul}</p>
-    </div>`).join('');
 });
 </script>
 </body>
