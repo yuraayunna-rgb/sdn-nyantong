@@ -157,11 +157,12 @@ footer b{font-family:'Baloo 2',cursive;font-size:14px;color:#facc15}
 </div>
 <div class="card" id="pengumuman">
 <h2>📢 Pengumuman 📢</h2><div class="subtitle">SURAT & INFORMASI</div>
-<img src="pengumuman-1.jpeg" style="width:100%;max-width:560px;border-radius:16px;cursor:pointer" onclick="zoom('pengumuman-1.jpeg','Surat Edaran Mendikdasmen Nomor 27 Tahun 2026')">
-<p style="margin-top:14px;font-weight:700;color:#065f46">Surat Edaran Mendikdasmen Nomor 27 Tahun 2026</p>
-<a class="btn-besar" href="https://drive.google.com/file/d/1ASf2Rnl4hAYosD3_uKMruOYFXuSQmq7-/view?usp=drivesdk" target="_blank">📄 UNDUH SURAT EDARAN</a>
+<div id="pengumumanList">Memuat pengumuman...</div>
 </div>
-<div class="card" id="kontak">
+<script>
+fetch('pengumuman.json').then(r=>r.json()).then(d=>{const list=d.pengumuman||[];document.getElementById('pengumumanList').innerHTML=list.length?list.map(p=>{const g=(p.gambar||'').replace(/^\//,'');return `${g?`<img src="${g}" style="width:100%;max-width:560px;border-radius:16px;cursor:pointer" onclick="zoom('${g}','${(p.judul||'').replace(/'/g,'')}')">`:''}<p style="margin-top:14px;font-weight:700;color:#065f46">${p.judul||''}</p>${p.link?`<a class="btn-besar" href="${p.link}" target="_blank">${p.tombol||'📄 UNDUH'}</a>`:''}`}).join('<hr style="margin:24px 0;border:none;border-top:2px dashed #a7f3d0">'):'<div class="kosong"><span class="ikon">📢</span>Belum ada pengumuman.</div>';}).catch(()=>{document.getElementById('pengumumanList').innerHTML='Belum ada pengumuman.';});
+</script>
+ <div class="card" id="kontak">
 <h2>📞 Kontak Kami 📞</h2><div class="subtitle">SD NEGERI NYANTONG</div>
 <span class="label">Alamat</span>
 <p class="value kecil">Jalan Siliwangi No. 111, Kelurahan Kahuripan,<br>Kecamatan Tawang, Kota Tasikmalaya, Provinsi Jawa Barat</p>
