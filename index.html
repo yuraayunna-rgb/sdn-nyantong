@@ -219,5 +219,25 @@ window.addEventListener('load', function() {
   }
 });
 </script>
+<script>
+if(!location.search.includes('lewat')){
+ fetch('pemeliharaan.json?t='+Date.now()).then(r=>r.json()).then(d=>{
+  if(!d.aktif) return;
+  document.body.innerHTML=`
+  <div style="position:fixed;inset:0;overflow:auto;background-image:radial-gradient(rgba(255,255,255,.25) 2px,transparent 2px),linear-gradient(160deg,#065f46,#0f766e 40%,#14b8a6 75%,#fef3c7);background-size:28px 28px,100% 100%;display:flex;align-items:center;justify-content:center;padding:24px 16px">
+   <div style="background:#fff;max-width:560px;width:100%;border-radius:24px;border-top:8px solid #facc15;box-shadow:0 20px 50px rgba(0,0,0,.3);text-align:center;padding:40px 28px">
+    <img src="logo.png" alt="Logo SDN Nyantong" style="width:150px;max-width:50vw;filter:drop-shadow(0 12px 16px rgba(0,0,0,.35))">
+    <h1 style="font-family:'Baloo 2',cursive;color:#0f766e;font-size:30px;margin:18px 0 4px;-webkit-text-fill-color:#0f766e;background:none;animation:none">SD NEGERI NYANTONG</h1>
+    <p style="color:#eab308;font-weight:700;font-size:14px">Beriman | Cerdas | Berkarakter</p>
+    <div style="font-size:56px;margin:34px 0 10px">🛠️</div>
+    <h2 style="font-family:'Baloo 2',cursive;color:#065f46;font-size:24px;margin-bottom:12px">Website Sedang Dalam Pemeliharaan</h2>
+    <p style="font-size:15px;line-height:1.8;color:#334155">${(d.pesan||'Mohon maaf, website kami sedang diperbaiki supaya tampil lebih baik. Silakan kembali lagi nanti ya 🙏').replace(/\n/g,'<br>')}</p>
+    <a href="https://wa.me/6282240000432" target="_blank" title="WhatsApp"><img src="whatsapp.png" alt="WhatsApp" style="width:64px;height:64px;object-fit:contain;margin:26px auto 6px;display:block"></a>
+    <p style="font-size:13px;color:#64748b;line-height:1.7;margin-top:18px">Jalan Siliwangi No. 111, Kelurahan Kahuripan, Kecamatan Tawang,<br>Kota Tasikmalaya, Provinsi Jawa Barat</p>
+   </div>
+  </div>`;
+ }).catch(()=>{});
+}
+</script>
 </body>
 </html>
