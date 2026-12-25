@@ -128,12 +128,11 @@ footer b{font-family:'Baloo 2',cursive;font-size:14px;color:#facc15}
 <p class="hint">👆 Silakan pilih salah satu menu di atas</p>
 <div class="card" id="profil">
 <h2>✨ Profil Sekolah ✨</h2>
-<div class="item"><span class="label">Nama Sekolah</span><span class="value besar">SD NEGERI NYANTONG</span></div>
-<div class="item"><span class="label">Alamat</span><span class="value kecil">Jalan Siliwangi No. 111, Kelurahan Kahuripan, Kecamatan Tawang, Kota Tasikmalaya, Provinsi Jawa Barat</span></div>
-<div class="item"><span class="label">Email</span><span class="value kecil">sdnnyantong@gmail.com</span></div>
-<div class="item"><span class="label">Visi</span><span class="value">Terwujudnya peserta didik yang beriman, cerdas, dan berkarakter.</span></div>
-<div class="item"><span class="label">Misi</span><ul class="list misi"><li><span class="nomor">1</span>Menanamkan nilai keimanan dan akhlak mulia.</li><li><span class="nomor">2</span>Meningkatkan prestasi akademik dan non-akademik.</li><li><span class="nomor">3</span>Menumbuhkan karakter disiplin, jujur, dan tanggung jawab.</li></ul></div>
+<div id="profilIsi">Memuat profil...</div>
 </div>
+<script>
+fetch('profil.json').then(r=>r.json()).then(p=>{document.getElementById('profilIsi').innerHTML=`<div class="item"><span class="label">Nama Sekolah</span><span class="value besar">${p.nama||''}</span></div><div class="item"><span class="label">Alamat</span><span class="value kecil">${p.alamat||''}</span></div><div class="item"><span class="label">Email</span><span class="value kecil">${p.email||''}</span></div><div class="item"><span class="label">Visi</span><span class="value">${p.visi||''}</span></div><div class="item"><span class="label">Misi</span><ul class="list misi">${(p.misi||[]).map((m,i)=>`<li><span class="nomor">${i+1}</span>${m.teks||m}</li>`).join('')}</ul></div>`;}).catch(()=>{document.getElementById('profilIsi').innerHTML='Profil belum tersedia.';});
+</script>
 <div class="card" id="guru"><h2>👩‍🏫 Guru & Karyawan 👨‍🏫</h2><p class="sub">Total 29 Guru & Karyawan - Tap foto untuk zoom</p><div id="kepsek"></div><div class="grid" id="guruGrid"></div></div>
 <div class="card" id="galeri"><h2>📸 Galeri Kegiatan 📸</h2><p class="sub">Tap foto untuk zoom</p><div class="grid" id="galeriGrid"></div></div>
 <div class="card" id="prestasi"><h2>🏆 Prestasi Sekolah 🏆</h2><p class="sub">Prestasi terbaru SDN Nyantong</p><div id="prestasiList"></div></div>
