@@ -6,6 +6,29 @@
 <title>Admin SDN Nyantong</title>
 </head>
 <body>
+<script>window.CMS_MANUAL_INIT = true;</script>
 <script src="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js"></script>
+<script>
+CMS.init({ config: {
+backend: { name: "github", repo: "SDN-NYANTONG/sdn-nyantong", branch: "main" },
+media_folder: "uploads",
+public_folder: "/uploads",
+collections: [{
+name: "berita", label: "Berita",
+files: [{
+name: "daftar", label: "Daftar Berita", file: "berita.json",
+fields: [{
+label: "Berita", name: "berita", widget: "list",
+fields: [
+{ label: "Tanggal", name: "tanggal", widget: "string", hint: "Contoh: 2026-12-25" },
+{ label: "Judul", name: "judul", widget: "string" },
+{ label: "Gambar", name: "gambar", widget: "image", required: false },
+{ label: "Isi Berita", name: "isi", widget: "text" }
+]
+}]
+}]
+}]
+}});
+</script>
 </body>
 </html>
