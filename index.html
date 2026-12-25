@@ -133,7 +133,7 @@ footer b{font-family:'Baloo 2',cursive;font-size:14px;color:#facc15}
 <script>
 fetch('profil.json').then(r=>r.json()).then(p=>{document.getElementById('profilIsi').innerHTML=`<div class="item"><span class="label">Nama Sekolah</span><span class="value besar">${p.nama||''}</span></div><div class="item"><span class="label">Alamat</span><span class="value kecil">${p.alamat||''}</span></div><div class="item"><span class="label">Email</span><span class="value kecil">${p.email||''}</span></div><div class="item"><span class="label">Visi</span><span class="value">${p.visi||''}</span></div><div class="item"><span class="label">Misi</span><ul class="list misi">${(p.misi||[]).map((m,i)=>`<li><span class="nomor">${i+1}</span>${m.teks||m}</li>`).join('')}</ul></div>`;}).catch(()=>{document.getElementById('profilIsi').innerHTML='Profil belum tersedia.';});
 </script>
-<div class="card" id="guru"><h2>👩‍🏫 Guru & Karyawan 👨‍🏫</h2><p class="sub">Total 29 Guru & Karyawan - Tap foto untuk zoom</p><div id="kepsek"></div><div class="grid" id="guruGrid"></div></div>
+<div class="card" id="guru"><h2>👩‍🏫 Guru & Karyawan 👨‍🏫</h2><p class="sub">Memuat data guru...</p><div id="kepsek"></div><div class="grid" id="guruGrid"></div></div>
 <div class="card" id="galeri"><h2>📸 Galeri Kegiatan 📸</h2><p class="sub">Tap foto untuk zoom</p><div class="grid" id="galeriGrid"></div></div>
 <div class="card" id="prestasi"><h2>🏆 Prestasi Sekolah 🏆</h2><p class="sub">Prestasi terbaru SDN Nyantong</p><div id="prestasiList"></div></div>
 <div class="card" id="berita"><h2>📰 Berita Sekolah 📰</h2><div id="beritaList"></div></div>
@@ -161,7 +161,7 @@ fetch('profil.json').then(r=>r.json()).then(p=>{document.getElementById('profilI
 <script>
 fetch('pengumuman.json').then(r=>r.json()).then(d=>{const list=d.pengumuman||[];document.getElementById('pengumumanList').innerHTML=list.length?list.map(p=>{const g=(p.gambar||'').replace(/^\//,'');return `${g?`<img src="${g}" style="width:100%;max-width:560px;border-radius:16px;cursor:pointer" onclick="zoom('${g}','${(p.judul||'').replace(/'/g,'')}')">`:''}<p style="margin-top:14px;font-weight:700;color:#065f46">${p.judul||''}</p>${p.link?`<a class="btn-besar" href="${p.link}" target="_blank">${p.tombol||'📄 UNDUH'}</a>`:''}`}).join('<hr style="margin:24px 0;border:none;border-top:2px dashed #a7f3d0">'):'<div class="kosong"><span class="ikon">📢</span>Belum ada pengumuman.</div>';}).catch(()=>{document.getElementById('pengumumanList').innerHTML='Belum ada pengumuman.';});
 </script>
- <div class="card" id="kontak">
+<div class="card" id="kontak">
 <h2>📞 Kontak Kami 📞</h2><div class="subtitle">SD NEGERI NYANTONG</div>
 <span class="label">Alamat</span>
 <p class="value kecil">Jalan Siliwangi No. 111, Kelurahan Kahuripan,<br>Kecamatan Tawang, Kota Tasikmalaya, Provinsi Jawa Barat</p>
@@ -194,14 +194,11 @@ function zoom(src,judul){
  document.getElementById('lightbox').classList.add('show');
 }
 function kartuGuru(g,i,kelas){
- const n=i+1,ext=n===25?'jpg.jpg':'jpg.JPG',src=`guru-${n}.${ext}?v=2`;
- const inisial=g[0].replace(/[^A-Z ]/g,'').split(' ').filter(Boolean).slice(0,2).map(x=>x[0]).join('');
- return `<div class="guru-card ${kelas}" style="animation-delay:${.15+Math.min(i,9)*.12}s" onclick="zoom('${src}','${g[0]} - ${g[1]}')"><img src="${src}" alt="${g[0]}" onerror="this.outerHTML='<div class=\\'avatar\\'>${inisial}</div>'"><div class="info"><b>${g[0]}</b><span>${g[1]}</span></div></div>`;
+ const src=(g.foto||'').replace(/^\//,'');
+ const inisial=(g.nama||'').replace(/[^A-Z ]/g,'').split(' ').filter(Boolean).slice(0,2).map(x=>x[0]).join('');
+ return `<div class="guru-card ${kelas}" style="animation-delay:${.15+Math.min(i,9)*.12}s" onclick="zoom('${src}','${g.nama} - ${g.jabatan}')">${src?`<img src="${src}" alt="${g.nama}" onerror="this.outerHTML='<div class=\\'avatar\\'>${inisial}</div>'">`:`<div class="avatar">${inisial}</div>`}<div class="info"><b>${g.nama||''}</b><span>${g.jabatan||''}</span></div></div>`;
 }
-const guru=[
-["IKAM KOMALUDIN, S.Pd., M.Pd","Kepala Sekolah"],["YAYU WARLIANI, S.Pd","Guru Kelas 1A"],["DADAH, S.Pd","Guru Kelas 1B"],["RENI NURDEANI, S.Pd","Guru Kelas 1C"],["SISKA DWI LESTARI R, S.Pd","Guru Kelas 2A"],["WIWI YULIANI, S.Pd","Guru Kelas 2B"],["DINA MUNAWAROH, S.Pd","Guru Kelas 2C"],["KURNIA DEWI, S.Ag","Guru Kelas 3A"],["IRA LAELASARI, S.Pd","Guru Kelas 3B"],["IMAS SITI SAHARAH, S.Pd","Guru Kelas 3C"],["ANNISA UTAMI, S.Pd","Guru Kelas 4A"],["YETI RUSTINAWATI S, S.Pd","Guru Kelas 4B"],["IDAH SUBAIDAH, S.Pd.","Guru Kelas 4C"],["EKA YULI PRATIWI, S.Pd","Guru Kelas 5A"],["NOVY NOOR WULANDARI, S.Pd","Guru Kelas 5B"],["IRMA NURHAYATI, S.Pd","Guru Kelas 5C"],["LIA MELIANI, S.Pd","Guru Kelas 6A"],["RIKA KURNIAWATI, S.Pd","Guru Kelas 6B"],["IIS RISMAWATI, S.Pd","Guru Kelas 6C"],["YAYAN NURBAYAN, S.Pd.I","Guru PAI"],["IKA NURAIDAH, S.Pd.I","Guru PAI"],["AZI AHMAD FAUZI, S.Pd.I","Guru PAI"],["M. DEVALDY ASDIANSYAH, S.Pd","Guru PJOK"],["ALDI SUPRIYADI, S.Pd","Guru PJOK"],["YURA ROSAN PERMANA","Tata Usaha"],["FRIDA FAUZIA AMELIA","Tata Usaha"],["SARIPUDIN","Penjaga Sekolah"],["ANWAR","Penjaga Sekolah"],["DEDE SODIKIN","Penjaga Sekolah"]];
-document.getElementById('kepsek').innerHTML=kartuGuru(guru[0],0,'kepsek');
-document.getElementById('guruGrid').innerHTML=guru.slice(1).map((g,i)=>kartuGuru(g,i+1,'')).join('');
+fetch('guru.json').then(r=>r.json()).then(d=>{const guru=d.guru||[];document.querySelector('#guru .sub').textContent=`Total ${guru.length} Guru & Karyawan - Tap foto untuk zoom`;if(guru.length){document.getElementById('kepsek').innerHTML=kartuGuru(guru[0],0,'kepsek');document.getElementById('guruGrid').innerHTML=guru.slice(1).map((g,i)=>kartuGuru(g,i+1,'')).join('');}});
 const galeri=[["Upacara Bendera","🇮🇩"],["Kegiatan Pramuka","🏕️"],["Lomba 17 Agustus","🏆"],["Pentas Seni","🎭"],["Belajar di Kelas","📚"],["Olahraga Bersama","⚽"]];
 document.getElementById('galeriGrid').innerHTML=galeri.map((g,i)=>{
  const src=`galeri-${i+1}.jpg.JPG?v=2`;
@@ -209,7 +206,7 @@ document.getElementById('galeriGrid').innerHTML=galeri.map((g,i)=>{
 }).join('');
 const prestasi=[["🥇","Juara 1 Lomba Cerdas Cermat","Tingkat Kecamatan Tawang - Tahun 2026"],["🥈","Juara 2 Lomba Tahfidz Quran","Tingkat Kota Tasikmalaya - Tahun 2026"],["🥉","Juara 3 Lomba Futsal Antar SD","Tingkat Kecamatan Tawang - Tahun 2026"],["🏅","Sekolah Adiwiyata","Penghargaan Sekolah Peduli Lingkungan"]];
 document.getElementById('prestasiList').innerHTML=prestasi.map(p=>`<div class="prestasi-item"><div class="medal">${p[0]}</div><div><b>${p[1]}</b><br><span style="font-size:13px">${p[2]}</span></div></div>`).join('');
-fetch('berita.json').then(r=>r.json()).then(d=>{const berita=(d.berita||[]).slice().sort((a,b)=>new Date(b.tanggal||b.date)-new Date(a.tanggal||a.date));document.getElementById('beritaList').innerHTML=berita.length?berita.map(b=>`<div class="berita-item"><small>📅 ${new Date(b.tanggal||b.date).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})}</small><b>${b.judul||b.title||''}</b>${(b.gambar||b.image)?`<img src="${b.gambar||b.image}" style="width:100%;border-radius:12px;margin:8px 0">`:''}<p>${(b.isi||b.body||'').replace(/\n/g,'<br>')}</p></div>`).join(''):'<div class="kosong"><span class="ikon">📰</span>Belum ada berita.</div>';}).catch(()=>{document.getElementById('beritaList').innerHTML='<div class="kosong"><span class="ikon">📰</span>Belum ada berita.</div>';});
+fetch('berita.json').then(r=>r.json()).then(d=>{const berita=(d.berita||[]).slice().sort((a,b)=>new Date(b.tanggal||b.date)-new Date(a.tanggal||a.date));document.getElementById('beritaList').innerHTML=berita.length?berita.map(b=>`<div class="berita-item"><small>📅 ${new Date(b.tanggal||b.date).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})}</small><b>${b.judul||b.title||''}</b>${(b.gambar||b.image)?`<img src="${(b.gambar||b.image).replace(/^\//,'')}" style="width:100%;border-radius:12px;margin:8px 0">`:''}<p>${(b.isi||b.body||'').replace(/\n/g,'<br>')}</p></div>`).join(''):'<div class="kosong"><span class="ikon">📰</span>Belum ada berita.</div>';}).catch(()=>{document.getElementById('beritaList').innerHTML='<div class="kosong"><span class="ikon">📰</span>Belum ada berita.</div>';});
 </script>
 <script>
 window.addEventListener('load', function() {
