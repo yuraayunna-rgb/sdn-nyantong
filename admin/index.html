@@ -56,6 +56,19 @@ fields: [
 ]}
 ]
 }]
+},{
+name: "guru", label: "Guru & Karyawan",
+files: [{
+name: "daftar", label: "Daftar Guru", file: "guru.json",
+fields: [{
+label: "Guru & Karyawan", name: "guru", widget: "list",
+fields: [
+{ label: "Nama", name: "nama", widget: "string" },
+{ label: "Jabatan", name: "jabatan", widget: "string" },
+{ label: "Foto", name: "foto", widget: "image", required: false }
+]
+}]
+}]
 }]
 }});
 </script>
