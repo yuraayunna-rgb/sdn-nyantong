@@ -10,7 +10,7 @@
 <script src="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js"></script>
 <script>
 CMS.init({ config: {
-load_config_file: false,  
+load_config_file: false,
 backend: { name: "github", repo: "yuraayunna-rgb/sdn-nyantong", branch: "main" },
 media_folder: "uploads",
 public_folder: "/uploads",
@@ -25,6 +25,20 @@ fields: [
 { label: "Judul", name: "judul", widget: "string" },
 { label: "Gambar", name: "gambar", widget: "image", required: false },
 { label: "Isi Berita", name: "isi", widget: "text" }
+]
+}]
+}]
+},{
+name: "pengumuman", label: "Pengumuman",
+files: [{
+name: "daftar", label: "Daftar Pengumuman", file: "pengumuman.json",
+fields: [{
+label: "Pengumuman", name: "pengumuman", widget: "list",
+fields: [
+{ label: "Judul", name: "judul", widget: "string" },
+{ label: "Gambar", name: "gambar", widget: "image", required: false },
+{ label: "Tulisan Tombol", name: "tombol", widget: "string", required: false },
+{ label: "Link Unduh", name: "link", widget: "string", required: false }
 ]
 }]
 }]
