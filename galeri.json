@@ -1,10 +1,28 @@
 {
   "galeri": [
-    { "judul": "Upacara Bendera", "foto": "" },
-    { "judul": "Kegiatan Pramuka", "foto": "" },
-    { "judul": "Lomba 17 Agustus", "foto": "" },
-    { "judul": "Pentas Seni", "foto": "" },
-    { "judul": "Belajar di Kelas", "foto": "" },
-    { "judul": "Olahraga Bersama", "foto": "" }
+    {
+      "judul": "Upacara Bendera",
+      "foto": "/uploads/Logo_Nyantong.jpeg"
+    },
+    {
+      "judul": "Kegiatan Pramuka",
+      "foto": ""
+    },
+    {
+      "judul": "Lomba 17 Agustus",
+      "foto": ""
+    },
+    {
+      "judul": "Pentas Seni",
+      "foto": ""
+    },
+    {
+      "judul": "Belajar di Kelas",
+      "foto": ""
+    },
+    {
+      "judul": "Olahraga Bersama",
+      "foto": ""
+    }
   ]
 }
