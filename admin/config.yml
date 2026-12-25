@@ -2,13 +2,11 @@ backend:
   name: github
   repo: SDN-NYANTONG/sdn-nyantong
   branch: main
-
 media_folder: uploads
 public_folder: /uploads
-
 collections:
     - name: berita
-    label: Berita & Pengumuman
+    label: Berita
     files:
             - name: daftar
         label: Daftar Berita
@@ -17,9 +15,18 @@ collections:
                     - label: Berita
             name: berita
             widget: list
-            summary: "{{fields.judul}}"
             fields:
-                            - { label: Tanggal, name: tanggal, widget: date, format: "YYYY-MM-DD" }
-                            - { label: Judul, name: judul, widget: string }
-                            - { label: Gambar, name: gambar, widget: image, required: false }
-                            - { label: Isi Berita, name: isi, widget: text }
+                            - label: Tanggal
+                name: tanggal
+                widget: string
+                hint: "Contoh: 2026-12-25"
+                            - label: Judul
+                name: judul
+                widget: string
+                            - label: Gambar
+                name: gambar
+                widget: image
+                required: false
+                            - label: Isi Berita
+                name: isi
+                widget: text
