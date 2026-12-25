@@ -1,0 +1,8 @@
+{
+  "prestasi": [
+    { "ikon": "🥇", "judul": "Juara 1 Lomba Cerdas Cermat", "keterangan": "Tingkat Kecamatan Tawang - Tahun 2026" },
+    { "ikon": "🥈", "judul": "Juara 2 Lomba Tahfidz Quran", "keterangan": "Tingkat Kota Tasikmalaya - Tahun 2026" },
+    { "ikon": "🥉", "judul": "Juara 3 Lomba Futsal Antar SD", "keterangan": "Tingkat Kecamatan Tawang - Tahun 2026" },
+    { "ikon": "🏅", "judul": "Sekolah Adiwiyata", "keterangan": "Penghargaan Sekolah Peduli Lingkungan" }
+  ]
+}
