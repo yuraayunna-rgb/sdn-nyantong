@@ -15,6 +15,15 @@ backend: { name: "github", repo: "yuraayunna-rgb/sdn-nyantong", branch: "main" }
 media_folder: "uploads",
 public_folder: "/uploads",
 collections: [{
+name: "pemeliharaan", label: "🛠️ Pemeliharaan",
+files: [{
+name: "saklar", label: "Saklar Pemeliharaan", file: "pemeliharaan.json",
+fields: [
+{ label: "Aktifkan Pemeliharaan", name: "aktif", widget: "boolean", default: false, hint: "ON = pengunjung lihat tampilan pemeliharaan" },
+{ label: "Pesan", name: "pesan", widget: "text", required: false }
+]
+}]
+},{
 name: "berita", label: "Berita",
 files: [{
 name: "daftar", label: "Daftar Berita", file: "berita.json",
