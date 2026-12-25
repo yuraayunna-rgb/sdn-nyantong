@@ -81,6 +81,19 @@ fields: [
 ]
 }]
 }]
+},{
+name: "prestasi", label: "Prestasi",
+files: [{
+name: "daftar", label: "Daftar Prestasi", file: "prestasi.json",
+fields: [{
+label: "Prestasi", name: "prestasi", widget: "list",
+fields: [
+{ label: "Ikon", name: "ikon", widget: "string", hint: "Contoh: 🥇 🥈 🥉 🏅 🏆" },
+{ label: "Judul", name: "judul", widget: "string" },
+{ label: "Keterangan", name: "keterangan", widget: "string", required: false }
+]
+}]
+}]
 }]
 }});
 </script>
