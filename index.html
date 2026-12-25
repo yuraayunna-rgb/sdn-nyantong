@@ -215,6 +215,21 @@ window.addEventListener('load', function() {
     if (tombol) tombol.click();
   }
 });
+<script>
+fetch('galeri.json').then(r=>r.json()).then(d=>{
+  const judulAwal=[...document.querySelectorAll('p,span,div')]
+    .filter(e=>e.textContent.trim()==='Upacara Bendera').pop();
+  if(!judulAwal) return;
+  const grid=judulAwal.parentElement.parentElement;
+  const ikon=['🇮🇩','⛺','🎉','🎭','📚','⚽','📸','🌳'];
+  grid.innerHTML=d.galeri.map((g,i)=>`
+    <div style="background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.08);text-align:center">
+      ${g.foto
+        ? `<img src="${g.foto}" alt="${g.judul}" style="width:100%;height:180px;object-fit:cover;display:block">`
+        : `<div style="height:180px;display:flex;align-items:center;justify-content:center;font-size:64px;background:#eef6ee">${ikon[i%ikon.length]}</div>`}
+      <p style="margin:0;padding:14px;font-weight:600">${g.judul}</p>
+    </div>`).join('');
+});
 </script>
 </body>
 </html>
